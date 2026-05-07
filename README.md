@@ -10,9 +10,20 @@ client side.
 - Direct entry for numbers, text, and formulas that start with `=`
 - Formula support for `+`, `-`, `*`, `/`, parentheses, and multiple cell references
 - Automatic recalculation when referenced cells change
+- Dependency graph with downstream-only recalculation for affected cells
 - Circular reference detection with `#CIRCULAR`
 - Graceful formula/reference errors with `#ERROR`
 - Responsive spreadsheet UI with horizontal scrolling on small screens
+
+## Requirement Coverage
+
+- React client-side app with no backend requirement
+- 10 x 10 editable grid using cell labels A1 through J10
+- Numeric values, text values, and formulas starting with `=`
+- Arithmetic formulas with cell references and parentheses
+- Dependency tracking so chained references update automatically
+- Circular reference protection that prevents infinite loops
+- Isolated error display for invalid formulas and unknown references
 
 ## Example Inputs
 
@@ -34,19 +45,19 @@ Both cells display `#CIRCULAR`.
 ## Project Structure
 
 ```text
-frontend/   React + Vite + TypeScript app
-backend/    Placeholder Express folder, not required for this task
+src/        React + TypeScript spreadsheet app
+public/     Static assets
+dist/       Production build output, generated after `npm run build`
 ```
 
-The spreadsheet logic lives in `frontend/src/App.tsx`. The backend does not need to run because
-all formula parsing and recalculation is client-side.
+The spreadsheet logic lives in `src/App.tsx`. All formula parsing and recalculation is
+client-side, so no backend service is required.
 
 ## Install And Run
 
 Prerequisites: Node.js 18 or newer.
 
 ```sh
-cd frontend
 npm install
 npm run dev
 ```
@@ -60,28 +71,26 @@ http://localhost:5173/
 ## Build
 
 ```sh
-cd frontend
 npm run build
 ```
 
-The production files are generated in `frontend/dist`.
+The production files are generated in `dist`.
 
 ## Preview Production Build
 
 ```sh
-cd frontend
 npm run preview
 ```
 
 ## Deploy
 
-Only the `frontend` folder needs to be deployed.
+Deploy the repository root.
 
 ### Vercel
 
 1. Push the repository to GitHub.
 2. Import the repository in Vercel.
-3. Set the root directory to `frontend`.
+3. Keep the root directory as the repository root.
 4. Keep the build command as `npm run build`.
 5. Keep the output directory as `dist`.
 6. Deploy.
@@ -90,9 +99,9 @@ Only the `frontend` folder needs to be deployed.
 
 1. Push the repository to GitHub.
 2. Import the repository in Netlify.
-3. Set the base directory to `frontend`.
+3. Keep the base directory as the repository root.
 4. Set the build command to `npm run build`.
-5. Set the publish directory to `frontend/dist` or `dist` when the base directory is already `frontend`.
+5. Set the publish directory to `dist`.
 6. Deploy.
 
 ## Notes
